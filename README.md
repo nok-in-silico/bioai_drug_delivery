@@ -1,9 +1,7 @@
 # bioai_drug_delivery
-Computational bio-AI experiments toward drug delivery: LNP transfection prediction, protein design tool validation, with strict evaluation and logged result/ 약물 전달을 향한 바이오 AI 실험 기록: LNP 형질 주입 효율 예측, 단백질 설계 도구 검증 (엄격한 평가와 결과 기록)
-# bioai_drug_delivery
 
 약물 전달 쪽 바이오 AI를 공부하면서 해 보는 실험들을 모아 두는 저장소입니다. 아직 시작 단계라 결과보다 기록이 더 많을 겁니다.
-
+Computational bio-AI experiments toward drug delivery: LNP transfection prediction, protein design tool validation, with strict evaluation and logged result/ 약물 전달을 향한 바이오 AI 실험 기록: LNP 형질 주입 효율 예측, 단백질 설계 도구 검증 (엄격한 평가와 결과 기록)
 ## 지금 하려는 것
 
 - **lnp_te/**: 지질 구조만 보고 LNP가 세포에 mRNA를 얼마나 잘 넣는지(형질주입 효율) 예측해 보기. 아직 시작 전입니다.
