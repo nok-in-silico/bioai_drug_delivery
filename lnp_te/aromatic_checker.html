@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이온화 지질 방향족 고리 점검기</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a18;--mut:#6b6b66;--line:#e3e1dc;--card:#faf9f7;--ok:#0f6e56;--okbg:#e1f5ee;--warn:#854f0b;--warnbg:#faeeda;--bad:#a32d2d;--badbg:#fceceb}
+@media (prefers-color-scheme:dark){:root{--bg:#1f1f1d;--fg:#e8e6e1;--mut:#a3a099;--line:#36352f;--card:#272723;--ok:#5dcaa5;--okbg:#0b352a;--warn:#efa027;--warnbg:#3a2605;--bad:#f09595;--badbg:#3d1414}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.7;font-size:16px}
+.wrap{max-width:760px;margin:0 auto;padding:40px 20px 72px}
+h1{font-size:24px;font-weight:600;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:17px;font-weight:600;margin:38px 0 10px}
+p{margin:0 0 12px}
+.sub{color:var(--mut);font-size:14px;margin-bottom:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+textarea{width:100%;min-height:110px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.6;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+button{font:inherit;font-size:14px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+button.primary{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+button:disabled{opacity:.5;cursor:default}
+.status{font-size:13px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:13px;color:var(--mut)}
+td.smi{font-family:ui-monospace,Menlo,monospace;font-size:12px;word-break:break-all;max-width:230px}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12.5px;white-space:nowrap}
+.p-ok{background:var(--okbg);color:var(--ok)}.p-warn{background:var(--warnbg);color:var(--warn)}.p-bad{background:var(--badbg);color:var(--bad)}
+.num{font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--line);padding:2px 0 2px 14px;color:var(--mut);font-size:14px;margin:14px 0}
+.warnbox{background:var(--warnbg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:14px}
+.warnbox h3{margin:0 0 8px;font-size:15px;font-weight:600;color:var(--warn)}
+ul{margin:8px 0;padding-left:20px}li{margin-bottom:6px}
+.err{color:var(--bad);font-size:13px;margin-top:8px}
+.foot{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>이온화 지질 방향족 고리 점검기</h1>
+<p class="sub">지질 구조를 넣으면 형질주입 순위가 높을 쪽인지 낮을 쪽인지 거칠게 가늠합니다. 점수를 믿으면 안 되는 조건도 같이 알려줍니다.</p>
+
+<div class="card">
+  <label for="smi" style="font-size:14px;font-weight:600;display:block;margin-bottom:8px">SMILES (한 줄에 하나)</label>
+  <textarea id="smi" spellcheck="false" placeholder="CCCCCCCCCCCCCCCCCC(=O)N(CCN(C)C)C(CCCCCCCCC)C(=O)NC1CCCCC1"></textarea>
+  <div class="row">
+    <button class="primary" id="run" disabled>평가하기</button>
+    <button id="demo">예시 넣기</button>
+    <span class="status" id="status">RDKit 불러오는 중…</span>
+  </div>
+  <div class="err" id="err" aria-live="polite"></div>
+</div>
+
+<div id="out"></div>
+
+<h2>무엇에 근거한 판정인가</h2>
+<p>공개 데이터 세 종류에서 같은 방향이 나온 규칙 하나만 씁니다. <strong>이온화 지질에 방향족 고리가 많을수록 그 라이브러리 안에서 순위가 낮다</strong>는 것입니다.</p>
+
+<table>
+<thead><tr><th>방향족 고리</th><th>LIFT 14개 라이브러리</th><th>LUMI-lab 1,840종</th></tr></thead>
+<tbody>
+<tr><td>0개</td><td class="num">0.518 <span style="color:var(--mut)">(n=8,962)</span></td><td class="num">0.535 <span style="color:var(--mut)">(n=1,564)</span></td></tr>
+<tr><td>1개</td><td class="num">0.410 <span style="color:var(--mut)">(n=1,493)</span></td><td class="num">0.321 <span style="color:var(--mut)">(n=208)</span></td></tr>
+<tr><td>2개</td><td class="num">0.379 <span style="color:var(--mut)">(n=115)</span></td><td class="num">0.236 <span style="color:var(--mut)">(n=51)</span></td></tr>
+<tr><td>3개 이상</td><td class="num">0.333 <span style="color:var(--mut)">(n=23)</span></td><td class="num">0.256 <span style="color:var(--mut)">(n=17)</span></td></tr>
+</tbody>
+</table>
+<p class="note">숫자는 각 라이브러리 안에서의 평균 백분위입니다. 0.5가 한가운데이므로, 0.32는 아래쪽 3분의 1이라는 뜻입니다. 연구실마다 측정 단위가 달라 원래 수치는 서로 비교할 수 없기 때문에 등수로 바꿔서 봅니다.</p>
+
+<p>세 번째 근거는 방향족 지질만 900종 넘게 만들어 <em>방향족이 좋다</em>고 주장한 논문입니다. 그 논문도 자기 데이터 안에서는 같은 말을 합니다. 고리 1개짜리 에폭시 유사체(1B–4B)의 적중률이 약 87~90%인데 고리 3개짜리 트리틸(5B)은 약 38%였고, in vivo에서도 고리가 적을수록 유리했습니다.</p>
+
+<div class="warnbox">
+<h3>이 판정을 믿으면 안 되는 경우</h3>
+<ul>
+<li><strong>세포 종류가 다르면 부호가 뒤집힙니다.</strong> 똑같은 지질 1,100개를 HeLa와 대식세포(RAW)에서 각각 쟀더니, HeLa에서는 방향족이 <em>유리</em>(+0.113)했고 대식세포에서는 <em>불리</em>(−0.094)했습니다. 양쪽 다 신뢰구간이 0을 지나지 않습니다.</li>
+<li><strong>방향족을 일부러 설계해 넣은 지질에는 안 통합니다.</strong> 위 규칙은 방향족이 우연히 소수 섞여 있는 라이브러리에서 나온 것입니다. 데이터의 85%가 고리 0개입니다. 방향족 중심으로 최적화한 설계라면 "있냐 없냐" 축은 반대로 갈 수 있습니다.</li>
+<li><strong>효과가 작습니다.</strong> 독립 검증에서 상위 20% 농축도가 1.19배였습니다. 무작위보다 조금 나은 수준이지 실험 계획을 바꿀 근거는 못 됩니다.</li>
+<li><strong>고리 3개 이상은 표본이 적습니다.</strong> LIFT 23개, LUMI 17개뿐입니다.</li>
+</ul>
+</div>
+
+<h2>보조 지표: 3차 아민 수</h2>
+<p>3차 아민이 많을수록 순위가 높은 경향이 LIFT 18개 중 14개에서 보였습니다(0개 0.478 → 1개 0.480 → 2개 0.509 → 3개 0.555 → 4개 이상 0.562). 다만 이건 <strong>외부 데이터로 검증하지 않았습니다.</strong> 방향족 규칙과 같은 수준으로 믿으면 안 되고, 참고로만 표시합니다.</p>
+
+<div class="foot">
+<p>계산은 브라우저 안에서 RDKit으로 이뤄지며 입력한 구조는 어디로도 전송되지 않습니다.</p>
+<p>근거 데이터: LIFT 지질 라이브러리 모음 (Gong 외, <em>Briefings in Bioinformatics</em> 27(2), 2026) · LUMI-lab 실측 1,840종 (Cui·Xu 외, <em>Cell</em> 2026, Zenodo 23928346) · 방향족 지질 840종 (Lin 외, <em>J. Am. Chem. Soc.</em> 2026, 148, 6960–6969).</p>
+<p>이 페이지는 학부 재현·검증 연습의 산출물입니다. 새로운 발견을 주장하지 않으며, 실제 지질 설계 판단에 단독으로 쓰기에는 효과가 너무 작습니다.</p>
+</div>
+
+</div>
+
+<script src="https://unpkg.com/@rdkit/rdkit/dist/RDKit_minimal.js"></script>
+<script>
+const $=i=>document.getElementById(i);
+const EX=["CCCCCCCCCCCCCCCCCC(=O)N(CCN(C)C)C(CCCCCCCCC)C(=O)NC1CCCCC1",
+"CCCCCCCCC(=O)N(CCN(C)C)C(CCCCCOC(=O)C(CCCC)CCCCCC)C(=O)NC1CCCC1",
+"CCCCCCCCCCCC(=O)N(CCCN(C)C)C(CCCCCCCC)C(=O)NCc1ccccc1",
+"O=C(NCc1ccccc1)C(CCCCCCCC)N(CCN(C)C)C(=O)COc1ccc(OC)cc1"];
+const LIFT={0:0.518,1:0.410,2:0.379,3:0.333},LUMI={0:0.535,1:0.321,2:0.236,3:0.256};
+const NTERT="[NX3;H0;!$(N[#6]=[!#6]);!$(N~[!#6])]";
+let RD=null,Q=null;
+function band(n){if(n===0)return["p-ok","유리"];if(n===1)return["p-warn","불리"];return["p-bad","많이 불리"];}
+function look(t,n){return (t[Math.min(n,3)]??t[3]).toFixed(3);}
+$("demo").onclick=()=>{$("smi").value=EX.join("\n");$("err").textContent="";};
+$("run").onclick=()=>{
+  $("err").textContent="";
+  const lines=$("smi").value.split("\n").map(s=>s.trim()).filter(Boolean);
+  if(!lines.length){$("err").textContent="SMILES를 한 줄에 하나씩 입력하세요.";$("out").innerHTML="";return;}
+  const rows=[],bad=[];
+  for(const s of lines){
+    let m=null;
+    try{m=RD.get_mol(s);}catch(e){m=null;}
+    if(!m||!m.is_valid()){bad.push(s);if(m)m.delete();continue;}
+    let nar=0,nt=0;
+    try{nar=JSON.parse(m.get_descriptors()).NumAromaticRings|0;}catch(e){}
+    try{nt=JSON.parse(m.get_substruct_matches(Q)).length|0;}catch(e){}
+    rows.push({s,nar,nt});m.delete();
+  }
+  rows.sort((a,b)=>a.nar-b.nar||b.nt-a.nt);
+  if(bad.length)$("err").textContent="읽을 수 없는 SMILES "+bad.length+"개는 건너뛰었습니다.";
+  if(!rows.length){$("out").innerHTML="";return;}
+  let h='<h2>결과 <span style="font-weight:400;color:var(--mut);font-size:14px">'+rows.length+'개, 유리한 순</span></h2>'+
+    '<table><thead><tr><th>구조</th><th>방향족 고리</th><th>판정</th><th>예상 순위 LIFT / LUMI</th><th>3차 아민</th></tr></thead><tbody>';
+  for(const r of rows){const[c,t]=band(r.nar);
+    h+='<tr><td class="smi">'+r.s.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</td>'+
+       '<td class="num">'+r.nar+'</td><td><span class="pill '+c+'">'+t+'</span></td>'+
+       '<td class="num">'+look(LIFT,r.nar)+' / '+look(LUMI,r.nar)+'</td>'+
+       '<td class="num">'+r.nt+'</td></tr>';}
+  h+='</tbody></table><p class="note">"예상 순위"는 같은 방향족 고리 수를 가진 지질들이 각 데이터에서 보인 <strong>평균</strong> 백분위입니다. 이 분자 하나에 대한 예측값이 아니라 그 집단의 평균이며, 개별 편차가 매우 큽니다. 순서도 고리 수로 나눈 거친 묶음이지 정밀한 서열이 아닙니다.</p>';
+  $("out").innerHTML=h;
+};
+initRDKitModule().then(m=>{RD=m;Q=RD.get_qmol(NTERT);$("status").textContent="준비됨";$("run").disabled=false;})
+ .catch(()=>{$("status").textContent="";$("err").textContent="RDKit을 불러오지 못했습니다. 새로고침해 보세요. 계속 안 되면 네트워크가 CDN을 막고 있을 수 있습니다.";});
+</script>
+</body>
+</html>
