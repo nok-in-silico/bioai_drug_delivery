@@ -40,7 +40,7 @@ ul{margin:8px 0;padding-left:20px}li{margin-bottom:6px}
 <div class="wrap">
 
 <h1>이온화 지질 방향족 고리 점검기</h1>
-<p class="sub">지질 구조를 넣으면 형질주입 순위가 높을 쪽인지 낮을 쪽인지 거칠게 가늠합니다. 점수를 믿으면 안 되는 조건도 같이 알려줍니다.</p>
+<p class="sub">지질 구조를 넣으면 방향족 고리 수를 세고, 공개 데이터에서 그 고리 수를 가진 지질들이 평균적으로 어느 쪽 순위였는지 보여줍니다. 이 분자 하나의 성능을 예측하지는 않습니다.</p>
 
 <div class="card">
   <label for="smi" style="font-size:14px;font-weight:600;display:block;margin-bottom:8px">SMILES (한 줄에 하나)</label>
@@ -74,19 +74,20 @@ ul{margin:8px 0;padding-left:20px}li{margin-bottom:6px}
 <div class="warnbox">
 <h3>이 판정을 믿으면 안 되는 경우</h3>
 <ul>
-<li><strong>세포 종류가 다르면 부호가 뒤집힙니다.</strong> 똑같은 지질 1,100개를 HeLa와 대식세포(RAW)에서 각각 쟀더니, HeLa에서는 방향족이 <em>유리</em>(+0.113)했고 대식세포에서는 <em>불리</em>(−0.094)했습니다. 양쪽 다 신뢰구간이 0을 지나지 않습니다.</li>
+<li><strong>세포 종류가 다르면 부호가 뒤집힙니다.</strong> 똑같은 지질 1,100개를 HeLa와 대식세포(RAW)에서 각각 쟀더니, HeLa에서는 방향족이 <em>유리</em>(+0.113)했고 대식세포에서는 <em>불리</em>(−0.094)했습니다. 양쪽 다 신뢰구간이 0을 지나지 않습니다. 원저장소 자료로 직접 다시 계산해도 같습니다(+0.123 / −0.084).</li>
 <li><strong>방향족을 일부러 설계해 넣은 지질에는 안 통합니다.</strong> 위 규칙은 방향족이 우연히 소수 섞여 있는 라이브러리에서 나온 것입니다. 데이터의 85%가 고리 0개입니다. 방향족 중심으로 최적화한 설계라면 "있냐 없냐" 축은 반대로 갈 수 있습니다.</li>
 <li><strong>효과가 작습니다.</strong> 독립 검증에서 상위 20% 농축도가 1.19배였습니다. 무작위보다 조금 나은 수준이지 실험 계획을 바꿀 근거는 못 됩니다.</li>
 <li><strong>고리 3개 이상은 표본이 적습니다.</strong> LIFT 23개, LUMI 17개뿐입니다.</li>
+<li><strong>AGILE 자료는 고리 0개와 1개의 비교일 뿐입니다.</strong> 1,200개 중 방향족이 있는 것은 120개이고 전부 1개짜리입니다. 고리 수에 따른 용량-반응은 검증되지 않았습니다.</li>
 </ul>
 </div>
 
 <h2>보조 지표: 3차 아민 수</h2>
-<p>3차 아민이 많을수록 순위가 높은 경향이 LIFT 18개 중 14개에서 보였습니다(0개 0.478 → 1개 0.480 → 2개 0.509 → 3개 0.555 → 4개 이상 0.562). 다만 이건 <strong>외부 데이터로 검증하지 않았습니다.</strong> 방향족 규칙과 같은 수준으로 믿으면 안 되고, 참고로만 표시합니다.</p>
+<p>3차 아민이 많을수록 순위가 높은 경향이 LIFT 18개 중 14개에서 보였습니다(0개 0.478 → 1개 0.480 → 2개 0.509 → 3개 0.555 → 4개 이상 0.562). 다만 이건 <strong>외부 데이터로 검증하지 않았습니다.</strong> 그래서 아래 표에서 개수만 세어 보여줄 뿐, 판정에도 정렬에도 쓰지 않습니다.</p>
 
 <div class="foot">
 <p>계산은 브라우저 안에서 RDKit으로 이뤄지며 입력한 구조는 어디로도 전송되지 않습니다.</p>
-<p>근거 데이터: LIFT 지질 라이브러리 모음 (Gong 외, <em>Briefings in Bioinformatics</em> 27(2), 2026) · LUMI-lab 실측 1,840종 (Cui·Xu 외, <em>Cell</em> 2026, Zenodo 23928346) · 방향족 지질 840종 (Lin 외, <em>J. Am. Chem. Soc.</em> 2026, 148, 6960–6969).</p>
+<p>근거 데이터: LIFT 지질 라이브러리 모음 (Gong 외, <em>Briefings in Bioinformatics</em> 27(2), 2026) · LUMI-lab 실측 1,840종 (Cui·Xu 외, <em>Cell</em> 2026, Zenodo 23928346) · 방향족 지질 840종 (Lin 외, <em>J. Am. Chem. Soc.</em> 2026, 148, 6960–6969) · AGILE 1,200종 (Xu 외, <em>Nat. Commun.</em> 2024, 10.1038/s41467-024-50619-z).</p>
 <p>이 페이지는 학부 재현·검증 연습의 산출물입니다. 새로운 발견을 주장하지 않으며, 실제 지질 설계 판단에 단독으로 쓰기에는 효과가 너무 작습니다.</p>
 </div>
 
@@ -102,13 +103,16 @@ const EX=["CCCCCCCCCCCCCCCCCC(=O)N(CCN(C)C)C(CCCCCCCCC)C(=O)NC1CCCCC1",
 const LIFT={0:0.518,1:0.410,2:0.379,3:0.333},LUMI={0:0.535,1:0.321,2:0.236,3:0.256};
 const NTERT="[NX3;H0;!$(N[#6]=[!#6]);!$(N~[!#6])]";
 let RD=null,Q=null;
-function band(n){if(n===0)return["p-ok","유리"];if(n===1)return["p-warn","불리"];return["p-bad","많이 불리"];}
+function band(n){if(n===0)return["p-ok","상위 쪽"];if(n===1)return["p-warn","하위 쪽"];return["p-bad","더 하위 쪽"];}
 function look(t,n){return (t[Math.min(n,3)]??t[3]).toFixed(3);}
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
 $("demo").onclick=()=>{$("smi").value=EX.join("\n");$("err").textContent="";};
 $("run").onclick=()=>{
   $("err").textContent="";
+  const out=$("out");
+  out.replaceChildren();
   const lines=$("smi").value.split("\n").map(s=>s.trim()).filter(Boolean);
-  if(!lines.length){$("err").textContent="SMILES를 한 줄에 하나씩 입력하세요.";$("out").innerHTML="";return;}
+  if(!lines.length){$("err").textContent="SMILES를 한 줄에 하나씩 입력하세요.";return;}
   const rows=[],bad=[];
   for(const s of lines){
     let m=null;
@@ -119,21 +123,20 @@ $("run").onclick=()=>{
     try{nt=JSON.parse(m.get_substruct_matches(Q)).length|0;}catch(e){}
     rows.push({s,nar,nt});m.delete();
   }
-  rows.sort((a,b)=>a.nar-b.nar||b.nt-a.nt);
+  rows.sort((a,b)=>a.nar-b.nar);
   if(bad.length)$("err").textContent="읽을 수 없는 SMILES "+bad.length+"개는 건너뛰었습니다.";
-  if(!rows.length){$("out").innerHTML="";return;}
-  let h='<h2>결과 <span style="font-weight:400;color:var(--mut);font-size:14px">'+rows.length+'개, 유리한 순</span></h2>'+
-    '<table><thead><tr><th>구조</th><th>방향족 고리</th><th>판정</th><th>예상 순위 LIFT / LUMI</th><th>3차 아민</th></tr></thead><tbody>';
-  for(const r of rows){const[c,t]=band(r.nar);
-    h+='<tr><td class="smi">'+r.s.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</td>'+
-       '<td class="num">'+r.nar+'</td><td><span class="pill '+c+'">'+t+'</span></td>'+
-       '<td class="num">'+look(LIFT,r.nar)+' / '+look(LUMI,r.nar)+'</td>'+
-       '<td class="num">'+r.nt+'</td></tr>';}
-  h+='</tbody></table><p class="note">"예상 순위"는 같은 방향족 고리 수를 가진 지질들이 각 데이터에서 보인 <strong>평균</strong> 백분위입니다. 이 분자 하나에 대한 예측값이 아니라 그 집단의 평균이며, 개별 편차가 매우 큽니다. 순서도 고리 수로 나눈 거친 묶음이지 정밀한 서열이 아닙니다.</p>';
-  $("out").innerHTML=h;
-};
-initRDKitModule().then(m=>{RD=m;Q=RD.get_qmol(NTERT);$("status").textContent="준비됨";$("run").disabled=false;})
- .catch(()=>{$("status").textContent="";$("err").textContent="RDKit을 불러오지 못했습니다. 새로고침해 보세요. 계속 안 되면 네트워크가 CDN을 막고 있을 수 있습니다.";});
-</script>
-</body>
-</html>
+  if(!rows.length)return;
+
+  const h2=el("h2",null,"결과 ");
+  const sp=el("span",null,rows.length+"개, 방향족 고리 적은 순");
+  sp.setAttribute("style","font-weight:400;color:var(--mut);font-size:14px");
+  h2.appendChild(sp);
+  out.appendChild(h2);
+
+  const tbl=el("table"),thead=el("thead"),htr=el("tr");
+  for(const t of ["구조","방향족 고리","같은 고리 수 집단의 평균 순위","LIFT / LUMI","3차 아민 (미검증, 판정에 쓰지 않음)"]) htr.appendChild(el("th",null,t));
+  thead.appendChild(htr);tbl.appendChild(thead);
+  const tb=el("tbody");
+  for(const r of rows){
+    const[c,t]=band(r.nar),tr=el("tr");
+    tr.appendChild(el("td","smi",r.s));
