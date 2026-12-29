@@ -123,7 +123,7 @@ if __name__ == "__main__":
         for b in libs[i + 1:]:
             n = molecule_overlap(L, a, b)
             if n:                
-              print(f"  {a} — {b}: {n}개")
+                print(f"  {a} — {b}: {n}개")
     sel40 = select_sources(meta, "nhead", 40)
     print(f"\n=== 머리 40종 이상 선별: {sorted(sel40)} ===")
     print(f"{'시험 대상':<13s} {'전부합치기':>10s} {'선별40':>9s} {'WhHeLa단독':>11s} {'공유':>5s}")
