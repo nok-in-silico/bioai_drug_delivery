@@ -1336,3 +1336,139 @@ MALDI-TOF 정량은 세포 내 총량이며 세포질 전달이나 엔도솜 탈
 - 트립토판 조성이 흡수 효율의 예측자가 아님: **Independently replicated**
   (49단계 POSEIDON 381 펩타이드와 52단계 RW9 8종, 서로 다른 자료·방법)
 - Trp 위치 효과의 일반성: **Failed** (페네트라틴과 RW9가 반대)
+### 53단계 (2026-12-29) 1차 문헌 대조 — 51단계 정정과 52단계 확인
+
+계기: 사용자가 1차 문헌 3편을 직접 확보했다.
+Deshayes 2008 (BBA 1778:1197-1205), Jobin 2015 저자원고 (HAL hal-01087623),
+Khemaissa·Walrant·Sagan 2022 리뷰 (Quarterly Reviews of Biophysics 55:e10).
+51·52단계가 2차 출처에 의존했던 부분을 대조했다.
+
+#### 51단계 정정 — 이중 변이체 라벨 주장을 철회한다 (중요)
+
+확인된 것: Deshayes 2008의 2.1절에 서열이 명시되어 있다.
+- Penetratin: RQIKIWFQNRRMKWKK-NH2
+- Penetratin W48F: RQIKIFFQNRRMKWKK-NH2
+- Penetratin W48F/W56F: RQIKIFFQNRRMKFKK-NH2
+우리가 W48F와 W56F를 조합해 구성한 이중 변이 서열은 정확했다.
+초록에도 "Penetratin W48F and Penetratin W48F/W56F exhibit a reduced and a
+complete lack of cellular uptake, respectively"라고 적혀 있다.
+
+그러나 두 가지가 드러났다.
+
+(1) **Deshayes 2008은 계산 논문이다.** PepLook 알고리즘으로 구조 다형성을 분석했고
+흡수량을 측정하지 않았다. 흡수 관련 서술은 Derossi 1994 등을 인용한 것이다.
+
+(2) **1차 문헌이 서로 모순된다.** Khemaissa 2022 리뷰에 따르면
+Derossi 1994는 이중 변이체가 더 이상 내부화되지 않는다고 보고했으나,
+Thorén 2003은 같은 이중 변이체가 페네트라틴만큼 효율적으로 내부화되되
+동역학만 느리다고 보고했다. 더구나 Thorén은 살아 있는 비고정 세포에서
+측정했고, 초기 연구들의 고정 인공산물 문제를 피한 쪽이다.
+
+**따라서 51단계에서 "MLCPP에 흡수 소실 변이체가 양성으로 등재되어 있다"를
+"분야 벤치마크의 구체적 라벨 오류 사례"로 적은 부분을 철회한다.**
+MLCPP의 양성 라벨은 Thorén 2003을 따른 것일 수 있으며, 명백한 오류가 아니다.
+51단계의 주장 등급 "Inconclusive"는 유지하되, 사유를
+"1차 대조 미완"에서 "1차 문헌 자체가 상충"으로 바꾼다.
+
+이것은 2차 출처(초록·요약)에 의존해 라벨 오류를 단정할 뻔한 사례로 기록한다.
+원문을 열지 않았으면 그대로 틀린 채 남았을 것이다.
+
+#### 52단계 확인 — 수치가 원논문과 일치한다
+
+Jobin 2015 저자원고 2.2절:
+"all RX9 peptides are much less internalized (~1 pmol or less) than RW9 (~10 pmol),
+about a ten-fold decrease... The least internalized peptide (only ~0.2 pmol) is
+observed for the analog containing no Trp residues (RF9). The analogs containing
+1 or 2 Trp residues are slightly more internalized (~1 pmol) than RF9 but show
+no difference between them."
+박사논문에서 뽑은 값과 일치한다. 52단계의 자료는 유효하다.
+조건도 확인: CHO-K1, 10 μM, 1 h, 37°C, Burlina 등의 MALDI-TOF 정량,
+Pronase로 비내부화·막결합 펩타이드 분해.
+
+#### 52단계에 추가 — 막 결합과 내부화의 분리 (새로 확인)
+
+원논문 2.2절에 우리가 몰랐던 자료가 있다.
+RX9 펩타이드는 RW9과 같은 정도로 막에 축적된다(~250 pmol).
+극단값은 RWFF9가 가장 많이(~450 pmol), RFWW9가 가장 적게(~100 pmol)다.
+그리고 명시적으로:
+"No correlation exists between the amount of membrane-bound and that of
+internalized peptide in the RX9 series."
+
+**막 결합량은 비슷한데 내부화량은 50배 차이가 난다.**
+따라서 Trp의 역할은 막에 붙는 단계가 아니라 막을 건너는 단계에 있다.
+원논문의 해석은 Phe가 Trp보다 소수성이 커서 막에 더 깊이·더 비가역적으로
+박히고, 그 때문에 오히려 통과하지 못한다는 것이다
+(PWR 세척 실험에서 Trp 개수와 상호작용 가역성의 직접 상관 확인).
+
+이는 우리 48단계의 조성 기반 접근이 왜 실패하는지를 설명한다.
+조성은 "막에 붙는가"에 가까운 양이고, 실제로 갈리는 것은 "되돌아 나올 수 있는가"다.
+
+#### 새 외부 시험 — Walrant 2020 계열 (Khemaissa 리뷰 Table 4)
+
+리뷰 Table 4에서 9잔기 Arg/Trp 계열 8종을 확보했다. 전부 우리 훈련 풀에 없다.
+
+| 이름 | 서열 | R | W | 모델 확률 |
+|---|---|---|---|---|
+| R8W1-1 | RRRRWRRRR | 8 | 1 | 0.624 |
+| R8W1-2 | RRRRRRRRW | 8 | 1 | 0.624 |
+| aR7W2 | RRRWRRWRR | 7 | 2 | 0.877 |
+| nR7W2 | RWRWRRRRR | 7 | 2 | 0.877 |
+| aR6W3 (=RW9) | RRWWRRWRR | 6 | 3 | 0.888 |
+| nR6W3 | RRWRRRRWW | 6 | 3 | 0.888 |
+| aR5W4 | RRWWRRWWR | 5 | 4 | 0.887 |
+| nR5W4 | RWWWWRRRR | 5 | 4 | 0.887 |
+
+리뷰의 보고: "In this study, R7W2 analogues are the least internalized, showing
+that Arg residues can somehow compensate for Trp loss." 또한
+"there is no linear or direct relation between the number of Trp and the
+uptake efficiency."
+
+**모델은 R7W2를 8개 중 공동 5위(위에서 두 번째 그룹)로 매겼다.
+문헌은 전 계열 최하위라고 한다. 정반대다.**
+또한 모델 확률이 Trp 2·3·4개에서 0.877·0.888·0.887로 사실상 평평하다.
+Trp 2개와 4개를 구별하지 못한다.
+조성이 동일한 양친매/비양친매 쌍에는 당연히 0.00000 차이를 준다
+(다만 이 계열에서는 양친매 구조가 흡수에 필요하지 않다고 보고되므로,
+이 특정 무능은 정답과 어긋나지 않는다).
+
+#### 문헌이 말하는 전체 그림
+
+리뷰가 정리한 페네트라틴 Trp 치환 결과만 추려도 서로 상충한다.
+
+| 출처 | 보고 |
+|---|---|
+| Derossi 1994 | 이중 변이체 내부화 안 됨 |
+| Fischer 2000 | W56A는 50% 감소, W48A는 야생형의 75%까지 내부화 |
+| Drin 2001 | W48·W56 포함 어느 소수성 잔기를 Ala로 바꿔도 크게 감소 (Trp 특이성 없음) |
+| Thorén 2003 | 이중 변이체가 페네트라틴만큼 내부화됨 (동역학만 느림) |
+| Christiaens 2004 | W48F가 W56F보다 직접 전위에 더 영향 |
+| Balayssac 2006 | 호메오도메인 유래 CPP 4종 중 페네트라틴만 Trp56을 가지나 4종 모두 동등 이상 내부화 |
+
+Rydberg 2012는 Trp을 흩어 배치한 것(RWmix)이 가장 효율적이고
+중앙 3개 블록이 N말단 4개보다 낫다고 보고한다.
+Shirani 2015는 중앙 Trp 블록이 중앙 Arg보다 낫고 W2R4W2가 W3R4W3보다 낫다고 한다.
+
+리뷰 자신의 결론: "it is yet extremely difficult to rationalise the design of
+Arg/Trp peptides for efficient internalisation."
+
+#### 이 단계의 결론
+
+**52단계의 부정적 결과가 분야의 합의와 일치한다.**
+우리는 조성 모델이 짝지은 Trp 계열의 흡수 순위를 재현하지 못한다고 보고했고,
+이 분야 전문가들의 리뷰도 Trp 개수·위치와 흡수 효율 사이에
+합리화 가능한 관계가 아직 없다고 적는다.
+우리 결과는 그 어려움을 계산 쪽에서 독립적으로 확인한 것이다.
+
+동시에 48단계의 W 농축 발견도 유지된다.
+문헌은 Trp이 중요하다는 데 일치하고, 다만 그 효과가 비단조이며
+위치 의존적이고 조성만으로는 예측되지 않는다고 말한다.
+이것이 48단계(농축은 실재)와 49·52단계(예측에는 못 쓴다)가
+모순이 아닌 이유다.
+
+#### 주장 등급 갱신
+
+- 조성 모델이 Trp 치환 계열의 흡수를 예측하지 못함: **Independently replicated**
+  (49단계 POSEIDON 381종, 52단계 RW9 8종, 53단계 Walrant 계열 8종 — 서로 다른 자료)
+- Trp 효과가 비단조이고 위치 의존적임: **Confirmed in literature** (우리 자료 아님)
+- MLCPP 이중 변이체 라벨 오류: **철회** (1차 문헌 상충)
+- 막 결합과 내부화의 분리: **Confirmed in literature** (Jobin 2015 Fig 1A/1B)
