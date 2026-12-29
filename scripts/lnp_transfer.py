@@ -122,4 +122,18 @@ if __name__ == "__main__":
     for i, a in enumerate(libs):
         for b in libs[i + 1:]:
             n = molecule_overlap(L, a, b)
-            if n:
+            if n:                
+              print(f"  {a} — {b}: {n}개")
+    sel40 = select_sources(meta, "nhead", 40)
+    print(f"\n=== 머리 40종 이상 선별: {sorted(sel40)} ===")
+    print(f"{'시험 대상':<13s} {'전부합치기':>10s} {'선별40':>9s} {'WhHeLa단독':>11s} {'공유':>5s}")
+    rows = []
+    for t in libs:
+        a, _, sh = transfer(pool, X, libs, t)
+        b, _, _ = transfer(pool, X, sel40, t)
+        c, _, _ = transfer(pool, X, ["Wh HeLa"], t) if t != "Wh HeLa" else (np.nan, 0, 0)
+        rows.append((a, b, c))
+        f = lambda v: f"{v:>+10.4f}" if np.isfinite(v) else f"{'-':>10s}"
+        print(f"{t:<13s} {f(a)} {f(b)[:9]:>9s} {f(c)[:11]:>11s} {sh:>5d}")
+    A, B, C = (np.nanmedian([r[i] for r in rows]) for i in range(3))
+    print(f"{'중앙값':<13s} {A:>+10.4f} {B:>+9.4f} {C:>+11.4f}")
