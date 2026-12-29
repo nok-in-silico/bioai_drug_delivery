@@ -31,7 +31,8 @@ python3 cpp_ladder.py 0        # cpp_pool.csv 필요
 ```
 
 `lnp_heads.py` 이하는 모두 `lnp_data.py` 를 불러 쓰므로 같은 폴더에 둔다.
-`cpp_*.py` 는 `cpp_core.py` 를 불러 쓴다.
+`cpp_source_holdout.py` 는 `cpp_core.py` 를 불러 쓴다. `cpp_ladder.py` 는 자체 정의라 필요 없다.
+`cpp_ladder.py` 는 파일 맨 위 `FASTA` 상수에 단백질 FASTA 경로를 넣어야 한다.
 
 재현 확인된 수치 (2026-12-30 실행):
 
