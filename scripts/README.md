@@ -5,12 +5,43 @@
 
 ## 솔직한 현황
 
-현재 스크립트는 **일회용 분석 코드**이며, 경로가 하드코딩되어 있다.
-그대로 실행하면 동작하지 않는다. 아래 데이터 출처 표를 보고 경로를 바꿔야 한다.
-실험 로그의 수치는 "이 저장소가 보고한 값"이며, 제3자가 독립 재현한 값이 아니다.
+스크립트는 두 종류다.
 
+**(1) 통합 모듈** — `lnp_data.py`, `lnp_heads.py`, `lnp_transfer.py`,
+`lnp_validate.py`, `cpp_core.py`, `cpp_source_holdout.py`, `cpp_ladder.py`.
+2026-12-30에 정리했으며 **단독 실행을 확인했다.** 파일 맨 위의 경로 상수와
+데이터 파일만 맞추면 돌아간다.
+
+**(2) 그 밖의 일회용 분석 코드** — 경로가 하드코딩되어 있고 서로를
+`exec(open(...).read())` 로 끼워 넣는 구조라 **그대로 실행하면 동작하지 않는다.**
+
+실험 로그의 수치는 "이 저장소가 보고한 값"이며, 제3자가 독립 재현한 값이 아니다.
 이 폴더의 목적은 "지금 당장 한 줄로 재현된다"가 아니라
 **"어떤 데이터에 어떤 처리를 했는지 추적 가능하게 남긴다"**이다.
+
+## 통합 모듈 실행법
+
+```
+python3 lnp_data.py            # LIFT 파싱 확인 (머리 721종 / 14개 라이브러리)
+python3 lnp_heads.py           # 군집 LOO + 기술자 절제
+python3 lnp_transfer.py        # 라이브러리 간 전이 + 선별 합치기
+python3 lnp_validate.py <파일> <SMILES열> <라벨열> [low]
+python3 cpp_source_holdout.py  # cpp_pool.csv, cand_sp.csv, cand_human.csv 필요
+python3 cpp_ladder.py 0        # cpp_pool.csv 필요
+```
+
+`lnp_heads.py` 이하는 모두 `lnp_data.py` 를 불러 쓰므로 같은 폴더에 둔다.
+`cpp_*.py` 는 `cpp_core.py` 를 불러 쓴다.
+
+재현 확인된 수치 (2026-12-30 실행):
+
+| 항목 | 값 | 대응 단계 |
+|---|---|---|
+| LIFT 파싱 | 머리 721종, 14개 라이브러리, 11,166행 | 68단계 |
+| Wh HeLa 군집 LOO | +0.4793 (섞기 −0.0109, 군집 30개) | 67·68단계 |
+| BCar 군집 LOO | +0.3525 (섞기 −0.0403, 군집 26개) | 67단계 |
+| CPP 사다리 | L0 0.871 → L4 0.705 로 단조 하강 | CPP 48단계 |
+| CPP 출처 홀드아웃 | ACC 0.737 / 0.759 (섞기 0.49) | CPP 48단계 |
 
 ## 실행 환경
 
@@ -36,6 +67,7 @@ pip install --break-system-packages rdkit xgboost scikit-learn pandas numpy scip
 | 약칭 | 출처 | 받는 법 | 스크립트가 기대하는 경로 |
 |---|---|---|---|
 | LIFT | Gong 외, *Briefings in Bioinformatics* 27(2), 2026 | `git clone https://github.com/U12458/LIFT` | `LIFT/dataset/LNPs-TE/Total.xlsx` |
+| LNPDB | Collins 외, *Nat Commun* 2026 | `git clone https://github.com/evancollins1/LNPDB` 또는 https://lnpdb.molcube.com | `LNPDB/data/LNPDB_for_LiON/LNPDB.csv` (19,797행 × 66열) |
 | LUMI-lab | Cui·Xu 외, *Cell* 2026 / Zenodo 23928346 | `git clone https://github.com/bowenli-lab/LUMI-lab` | `LUMI-lab/mapping_table/General_mapping_sampler.csv` (성분 구조) + Zenodo 실측치 |
 | AGILE | Xu 외, *Nat Commun* 2024, DOI 10.1038/s41467-024-50619-z | `git clone https://github.com/bowang-lab/AGILE` | 저장소 내 데이터 파일 |
 | POSEIDON | Moreira Lab | `git clone https://github.com/MoreiraLAB/poseidon` | `poseidon/data/CPP_ML.csv` |
