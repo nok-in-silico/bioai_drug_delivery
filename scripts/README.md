@@ -75,6 +75,7 @@ pip install --break-system-packages rdkit xgboost scikit-learn pandas numpy scip
 | CPPsite 2.0 | Raghava 그룹 | `git clone https://github.com/raghavagps/CPPsite` | 저장소 내 CSV |
 | CPP924 / MLCPP | CPPpred-En 저장소에 포함 | `git clone https://github.com/YE-MJ/CPPpred-En` | `CPPpred-En/CPP_feature/` (저자 분할 + 사전계산 임베딩) |
 | Swiss-Prot | UniProt REST | 아래 명령 참조 | `uniprot_sprot.fasta` |
+| Hamilton S14 | Hamilton 외, *Adv Mater* 2026, DOI 10.1002/adma.202514370 | 논문 보충자료 PDF를 직접 받는다 (저장소에 두지 않음) | `extract_s14.py <보충자료.pdf>` → `hamilton_s14_extracted.csv` |
 
 Swiss-Prot 전체를 받는 명령:
 
@@ -106,6 +107,11 @@ gunzip sprot.fasta.gz
 | `null_controls.py` | 라벨 섞기를 전역 / 블록 보존 두 방식으로 비교한다. | 44단계 (PREREG_NULL) |
 | `cpp_ladder.py` | CPP 양성과 단백질체 후보 조각을 조성 단계별로 짝지어 분류 성능을 잰다. | 43단계 (PREREG_CPP12) |
 | `cpp_source_holdout.py` | 출처 지문 검사와 양성 출처 홀드아웃. | 45단계 (PREREG_SRC) |
+| `extract_s14.py` | Hamilton 보충 그림 S14 의 히트맵 32장에서 색을 역산해 수치 3,488개를 복원한다. PDF 경로를 인자로 받는다. | 108단계 (PREREG_108) |
+| `s108.py` | 복원 자료로 머리·꼬리·상호작용의 세포 간 전이를 재현하고, 분산 비중을 신호 없는 경우의 기준선과 대조한다. | 108단계 (PREREG_108) |
+| `s109.py` | 머리 효과를 다른 실험으로 옮기는 방법 여섯(A1~A6)을 시험한다. A3·A4·A5 는 Hamilton 만으로, A1·A6 은 LNPDB 가 더 필요하다. | 109단계 (PREREG_109) |
+| `s110.py` | 기준 지질을 몇 개 넣어야 하는가. 모수를 실제 자료에서 고정한 설계 모의. | 110단계 (PREREG_110) |
+| `s111.py` | 제3자 감수를 받아 108·109단계를 재검증한다. 결측 무작위성, 쌍 비독립성, 생성 모형 네 개, 완전 격자 직접 측정. | 111단계 (PREREG_111) |
 
 ## 사전 등록 파일
 
@@ -115,7 +121,9 @@ gunzip sprot.fasta.gz
 
 ## 알려진 재현성 한계
 
-1. 경로가 하드코딩되어 있다. 환경변수나 인자로 바꾸지 않았다.
+1. 31~96단계 스크립트는 경로가 하드코딩되어 있다. 환경변수나 인자로 바꾸지 않았다.
+   108~111단계 스크립트(`extract_s14.py`, `s108`~`s111`)는 경로를 인자로 받으며,
+   LNPDB 경로만 파일 맨 위 `LNPDB_DEFAULT` 에 있다.
 2. 환경 잠금 파일(requirements.txt의 정확한 버전 고정)이 없다.
 3. 중간 산출물(`.npy`, 캐시 CSV)을 저장소에 두지 않았다. 용량과 라이선스 때문이다.
 4. 난수 시드는 스크립트 안에 고정되어 있으나, XGBoost의 스레드 수에 따라
