@@ -88,7 +88,7 @@ if __name__ == '__main__':
             for r in out:
                 print(f"{r['file']:<34}{r['shell_rmsd']:>9.2f}{r['tp_rmsd']:>9.2f}"
                       f"{r['centroid_dist']:>9.2f}  {r['verdict']}")
-                        json.dump(out, open(outname,'w'),
+            json.dump(out, open(outname,'w'),
                       ensure_ascii=False, indent=1)
             print(f'\n저장: {outname} ({len(out)}건)')
     else:
