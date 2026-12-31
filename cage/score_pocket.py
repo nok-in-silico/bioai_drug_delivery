@@ -96,7 +96,7 @@ def shell_map(tag):
 def score(pred_path, tag):
     (ps, _), (pt, _) = load(pred_path)
     (rs, _), (rt, _) = load(f'ref/{tag}_ref.pdb')
-      mp = shell_map(tag)
+    mp = shell_map(tag)
     if mp is not None:
         n_in, m = mp
         if len(ps) != n_in:
