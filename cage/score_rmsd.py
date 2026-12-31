@@ -75,7 +75,7 @@ def score(pred_path, tag):
 
 if __name__ == '__main__':
     if sys.argv[1] == '--batch':
-                outname = sys.argv[3] if len(sys.argv) > 3 else 'score_117.json'
+        outname = sys.argv[3] if len(sys.argv) > 3 else 'score_117.json'
         out = []
         for p in sorted(glob.glob(os.path.join(sys.argv[2], '*.pdb'))):
             m = re.match('(' + '|'.join(TAGS) + ')', os.path.basename(p))
