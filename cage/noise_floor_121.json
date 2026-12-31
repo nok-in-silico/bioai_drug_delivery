@@ -1,0 +1,40 @@
+[
+ {
+  "tag": "9bkx",
+  "n_copy": 9,
+  "n_pair": 36,
+  "n_pocket": 57,
+  "n_tp": 8,
+  "pocket_lo": 0.108,
+  "pocket_hi": 0.266,
+  "tp_floor_lo": 0.665,
+  "tp_floor_hi": 5.004
+ },
+ {
+  "tag": "9rzu",
+  "n_copy": 5,
+  "n_pair": 10,
+  "n_pocket": 58,
+  "n_tp": 9,
+  "pocket_lo": 0.048,
+  "pocket_hi": 0.084,
+  "tp_floor_lo": 0.058,
+  "tp_floor_hi": 0.176
+ },
+ {
+  "tag": "8u51",
+  "n_copy": 1,
+  "n_pair": 0,
+  "tp_floor_lo": null,
+  "tp_floor_hi": null,
+  "note": "독립 사본이 1개 — 바닥 측정 불가"
+ },
+ {
+  "tag": "9e5e",
+  "n_copy": 1,
+  "n_pair": 0,
+  "tp_floor_lo": null,
+  "tp_floor_hi": null,
+  "note": "독립 사본이 1개 — 바닥 측정 불가"
+ }
+]
