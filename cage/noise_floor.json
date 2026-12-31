@@ -1,0 +1,74 @@
+[
+ {
+  "tag": "3dkt",
+  "n_copies": 10,
+  "n_pairs": 45,
+  "n_pocket": 57,
+  "n_tp": 8,
+  "pocket_lo": 0.035,
+  "pocket_hi": 0.063,
+  "tp_floor_lo": 0.036,
+  "tp_floor_hi": 0.094,
+  "tp_floor_median": 0.062
+ },
+ {
+  "tag": "7oe2",
+  "n_copies": 5,
+  "n_pairs": 10,
+  "n_pocket": 60,
+  "n_tp": 9,
+  "pocket_lo": 0.001,
+  "pocket_hi": 0.001,
+  "tp_floor_lo": 0.114,
+  "tp_floor_hi": 0.314,
+  "tp_floor_median": 0.256
+ },
+ {
+  "tag": "7s2t",
+  "n_copies": 3,
+  "n_pairs": 3,
+  "n_pocket": 52,
+  "n_tp": 11,
+  "pocket_lo": 0.467,
+  "pocket_hi": 0.597,
+  "tp_floor_lo": 1.398,
+  "tp_floor_hi": 2.346,
+  "tp_floor_median": 1.847
+ },
+ {
+  "tag": "8tk7",
+  "n_copies": 3,
+  "n_pairs": 3,
+  "n_pocket": 45,
+  "n_tp": 10,
+  "pocket_lo": 0.293,
+  "pocket_hi": 0.552,
+  "tp_floor_lo": 0.478,
+  "tp_floor_hi": 0.999,
+  "tp_floor_median": 0.836
+ },
+ {
+  "tag": "7s4q",
+  "n_copies": 3,
+  "n_pairs": 3,
+  "n_pocket": 52,
+  "n_tp": 12,
+  "pocket_lo": 0.398,
+  "pocket_hi": 0.473,
+  "tp_floor_lo": 1.521,
+  "tp_floor_hi": 1.878,
+  "tp_floor_median": 1.57
+ },
+ {
+  "tag": "6nj8",
+  "n_copies": 3,
+  "n_pairs": 3,
+  "n_pocket": 40,
+  "n_tp": 7,
+  "pocket_lo": 0.539,
+  "pocket_hi": 0.713,
+  "tp_floor_lo": 1.409,
+  "tp_floor_hi": 1.525,
+  "tp_floor_median": 1.435
+ }
+]
