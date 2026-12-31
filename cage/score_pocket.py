@@ -18,10 +18,13 @@ import gemmi, numpy as np, sys, glob, os, re, json
 BB = ['N', 'CA', 'C', 'O']
 PASS, COND, POCKET = 2.2, 5.0, 10.0          # PREREG_117 에서 그대로 가져옴
 POCKET_CUT = 12.0                            # 주머니 반경 (A)
-TAGS = ('3dkt', '7oe2', '7s2t', '8tk7', '7s4q', '6nj8')
+TAGS = ('3dkt', '7oe2', '7s2t', '8tk7', '7s4q', '6nj8',
+        '9rzu', '9bkx', '8u51', '9e5e')          # 121단계에서 T1 넷 추가
 
 FLOOR = {d['tag']: d for d in json.load(open('noise_floor.json'))}
 
+if os.path.exists('noise_floor_121.json'):       # 새 구조의 바닥
+    FLOOR.update({d['tag']: d for d in json.load(open('noise_floor_121.json'))})
 
 def bb_coords(chain):
     out, resn = [], []
@@ -66,6 +69,8 @@ def verdict(tag, tp_rmsd, cdist):
     hi = f['tp_floor_hi']
     if cdist > POCKET:
         return '실패 — 주머니 못 찾음', hi
+    if hi is None:                  # 독립 사본이 1개뿐이라 바닥을 못 쟀다
+        return '절대 합격선 없음 — 섞기 판정만 쓴다', hi
     if hi >= PASS:
         return f'측정 불능 — 정답지 바닥 {hi:.2f} A 가 합격선 이상', hi
     if tp_rmsd <= hi:
@@ -76,17 +81,34 @@ def verdict(tag, tp_rmsd, cdist):
         return '조건부 통과 — 레지스터 어긋남', hi
     return '실패', hi
 
+def shell_map(tag):
+    """되살린 빈칸 자리를 채점에서 빼기 위한 대응표.
 
+    ref/<tag>_map.json 이 있으면 '모델링된 잔기가 입력 서열의 몇 번째인지'를
+    읽는다 (121단계 9RZU 처럼 안쪽 빈칸을 등록 서열에서 되살린 경우).
+    없으면 None 을 돌려주고, 그때는 예전과 똑같이 전체를 쓴다.
+    """
+    p = f'ref/{tag}_map.json'
+    if not os.path.exists(p):
+        return None
+    d = json.load(open(p))
+    return d['shell_len_input'], d['score_idx']
 def score(pred_path, tag):
     (ps, _), (pt, _) = load(pred_path)
     (rs, _), (rt, _) = load(f'ref/{tag}_ref.pdb')
+      mp = shell_map(tag)
+    if mp is not None:
+        n_in, m = mp
+        if len(ps) != n_in:
+            raise SystemExit(f'{pred_path}: 껍질 잔기 수가 대응표와 다름 '
+                             f'예측 {len(ps)} vs 입력 {n_in}')
+        ps = ps[m]
     if len(ps) != len(rs):
         raise SystemExit(f'{pred_path}: 껍질 잔기 수 불일치 '
                          f'예측 {len(ps)} vs 참조 {len(rs)}')
     if len(pt) != len(rt):
         raise SystemExit(f'{pred_path}: TP 잔기 수 불일치 '
                          f'예측 {len(pt)} vs 참조 {len(rt)}')
-
     pk = pocket_mask(rs, rt)
     R, cP, cQ = kabsch(ps[pk].reshape(-1, 3), rs[pk].reshape(-1, 3))
     fit = lambda X: (X.reshape(-1, 3) - cP) @ R.T + cQ
