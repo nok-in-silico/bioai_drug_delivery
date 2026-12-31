@@ -11,6 +11,7 @@ import gemmi, numpy as np, sys, glob, os, re, json
 
 BB = ['N','CA','C','O']
 PASS, COND, POCKET = 2.2, 5.0, 10.0      # PREREG_117 [합격 기준]
+TAGS = ('3dkt','7oe2','7s2t','8tk7','7s4q','6nj8')   # 117 + 118단계
 
 def bb_coords(chain):
     """주사슬 좌표를 잔기 순서대로. 네 원자가 다 있는 잔기만."""
@@ -74,9 +75,10 @@ def score(pred_path, tag):
 
 if __name__ == '__main__':
     if sys.argv[1] == '--batch':
+                outname = sys.argv[3] if len(sys.argv) > 3 else 'score_117.json'
         out = []
         for p in sorted(glob.glob(os.path.join(sys.argv[2], '*.pdb'))):
-            m = re.match(r'(3dkt|7oe2|7s2t)', os.path.basename(p))
+            m = re.match('(' + '|'.join(TAGS) + ')', os.path.basename(p))
             if not m:
                 print(f'  건너뜀 (태그 못 읽음): {p}'); continue
             try: out.append(score(p, m.group(1)))
