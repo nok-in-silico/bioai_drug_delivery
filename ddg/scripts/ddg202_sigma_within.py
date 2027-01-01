@@ -15,7 +15,10 @@
     그래서 등록값을 바꾸지 않고 따로 싣는다.
 
 사용법:
-  python3 ddg202_sigma_within.py <Tsuboyama2023_Dataset2_Dataset3_20230416.csv>
+  python3 ddg202_sigma_within.py <Dataset2_Dataset3.csv> [feat.tsv mapping.tsv]
+
+feat.tsv 와 mapping.tsv 를 주면 **201 의 50 도메인으로 좁혀** 같은 계산을
+한 번 더 낸다 (202 15-8 1번: 모집단 불일치 해소).
 """
 import csv
 import math
@@ -131,7 +134,30 @@ def report(label, by_dom):
               f"{100*(s_eps_med**2)/EPS_VAR:.1f}%")
 
 
-def main(path):
+def load_50(feat, mapping):
+    """feat.tsv 의 DMS_id 50개 -> mapping.tsv 로 PDB -> Tsuboyama WT_name."""
+    ids = set()
+    with open(feat) as fh:
+        h = fh.readline().rstrip("\n").split("\t")
+        i = h.index("DMS_id")
+        for line in fh:
+            ids.add(line.split("\t")[i])
+    want = set()
+    with open(mapping) as fh:
+        h = fh.readline().rstrip("\n").split("\t")
+        i_id, i_pdb = h.index("DMS_id"), h.index("pdb")
+        for line in fh:
+            p = line.rstrip("\n").split("\t")
+            if p[i_id] in ids:
+                want.add(p[i_pdb].strip() + ".pdb")
+    print(f"201 의 도메인 {len(ids)} 개 -> WT_name {len(want)} 개로 매핑")
+    return want
+
+
+def main(path, feat=None, mapping=None):
+    want = load_50(feat, mapping) if feat else None
+    by_50 = defaultdict(list)
+    n_hit = n_miss = 0
     by_all = defaultdict(list)
     by_sub = defaultdict(list)
     n_sub = n_other = 0
@@ -150,6 +176,13 @@ def main(path):
             mt = (row.get("mut_type") or "").strip()
             d = t - c
             by_all[dom].append(d)
+            if want is not None:
+                if dom in want:
+                    n_hit += 1
+                    if SINGLE.match(mt) or MULTI.match(mt):
+                        by_50[dom].append(d)
+                else:
+                    n_miss += 1
             if SINGLE.match(mt) or MULTI.match(mt):
                 by_sub[dom].append(d)
                 n_sub += 1
@@ -160,9 +193,17 @@ def main(path):
           f"{n_other:,}")
     report("전체 (치환 + 삽입/결손/야생형)", by_all)
     report("치환형만 — 201 과 같은 종류", by_sub)
+    if want is not None:
+        tot = n_hit + n_miss
+        print(f"\n201 의 50 도메인에 들어간 행 {n_hit:,} / {tot:,}"
+              f" ({100.0*n_hit/tot:.1f}%)")
+        report("201 의 50 도메인 · 치환형만", by_50)
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
+    if len(sys.argv) == 2:
+        main(sys.argv[1])
+    elif len(sys.argv) == 4:
+        main(sys.argv[1], sys.argv[2], sys.argv[3])
+    else:
         sys.exit(__doc__)
-    main(sys.argv[1])
