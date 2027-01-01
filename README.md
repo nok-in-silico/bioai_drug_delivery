@@ -33,6 +33,7 @@
 | **CPP** (세포 투과 펩타이드) | 57 | **종료** — 계산으로는 더 갈 곳 없음 |
 | **뱀독** (3-finger toxin 결합체) | 4 | 대기 — 구조 이해 완료, 도구 검증 남음 |
 | **단백질 나노케이지** (엔캡슐린) | 0 | 진행 중 |
+| **ΔΔG 상위성** (Tsuboyama) | 201·202 | 201 종료 · 202 진행 중 |
 
 ## 읽는 순서
 
@@ -42,7 +43,8 @@
 | [`docs/FINDINGS.md`](docs/FINDINGS.md) | 무엇을 알아냈나 (1,033줄) |
 | [`docs/PREREG_CHECKLIST.md`](docs/PREREG_CHECKLIST.md) | 점검표 34항목과 반복 오류 19종 |
 | [`docs/EXPERIMENT_LOG.md`](docs/EXPERIMENT_LOG.md) | 날짜순 전체 기록 (7,879줄) |
-| [`scripts/README.md`](scripts/README.md) | 분석 스크립트 13개 |
+| [`scripts/README.md`](scripts/README.md) | LNP·CPP 분석 스크립트 13개 |
+| [`ddg/scripts/README.md`](ddg/scripts/README.md) | ΔΔG 상위성 스크립트 14개 · 재현에 필요한 자료 |
 | [`cage/README.md`](cage/README.md) | 다음 갈래 설계 |
 
 ## 작업 방식

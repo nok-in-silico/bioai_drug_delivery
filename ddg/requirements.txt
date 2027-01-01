@@ -1,0 +1,13 @@
+# ddg/ 주 환경 — 201 의 수치를 낸 환경 (Python 3.13)
+#
+# numpy 는 1.26.4 로 고정한다. 올리면 케이지 쪽 gemmi·Bio 가 깨진다
+# (201 14-1 기록). scikit-learn 은 여기 넣지 않는다 — numpy 2.x 를
+# 요구하므로 requirements-sk.txt 로 분리했다.
+#
+# 주의: 이 파일은 201 을 돌린 환경의 명세다. 2027-01-01 현재
+# 작업용 맥(Python 3.10.3)에는 아래 중 아무것도 설치돼 있지 않다.
+
+numpy==1.26.4
+duckdb
+gemmi
+biopython

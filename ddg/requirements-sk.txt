@@ -1,0 +1,14 @@
+# ddg201_nonlinear.py 전용 환경 (L4-GB 비선형 재시험)
+#
+# scikit-learn 이 numpy 2.x 를 요구해 주 환경과 섞을 수 없다.
+# 주 환경(numpy 1.26.4)을 건드리지 않으려고 별도 가상환경에서 돌렸다.
+#
+#   python3 -m venv .venv_sk
+#   .venv_sk/bin/pip install -r ddg/requirements-sk.txt
+#   .venv_sk/bin/python ddg/scripts/ddg201_nonlinear.py
+#
+# 201 14-1 이 기록한 실제 사용 버전.
+
+numpy==2.6.0
+scipy==1.18.1
+scikit-learn==1.10.0
