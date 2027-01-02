@@ -80,7 +80,11 @@ RFdiffusion 올리고머(2026). **그런데 모든 방법이 여전히 미리 �
 |---|---|---|
 | Rosetta 대칭 도킹 (King 2012) | 물리 + 강체, r·ω 만 탐색 | 기존 올리고머 필요 |
 | RPXDock · sicDock · tcDock | 도킹 전용 | 조각 필요 |
-| RFdiffusion | 확산 생성 | 템플릿 제약 없음. 지금 거의 모든 논문에 들어감 |
+| RFdiffusion | 확산 생성 | 템플릿 제약 없음. 오래 쓰였으나 **한 세대 전이다** |
+| **RFD4-Proteina** | RFdiffusion3 + NVIDIA Proteina | **현재 최신.** BSD-3. UW IPD + NVIDIA (2026-10-21, GTC Berlin). 계산 벤치마크에서 설계 성공률 5~10배 (UW 발표) |
+
+**지금 쓸 것을 고른다면 RFD4-Proteina 다** (12장 2층 참조). 아래 "RFdiffusion 의
+세 가지 쓰임"은 계보를 보여주려고 남긴다 — 쓰임의 구조는 RFD4 에서도 같다.
 
 **RFdiffusion 의 세 가지 쓰임**
 
@@ -390,7 +394,7 @@ Profluent 는 2025-11 에 1억 600만 달러.
   결합체 설계용
 - EvolutionaryScale 은 Chan Zuckerberg Initiative 가 인수
 
-**→ 우리 문서 3군이 한 세대 낡았다. RFdiffusion 이 아니라 RFD4-Proteina 다.**
+**→ 3군 표를 이에 맞게 갱신했다 (2027-01-03).**
 
 ### 3층 — developability. 조용한 상업 중심
 
