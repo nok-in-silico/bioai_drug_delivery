@@ -4,59 +4,128 @@
 등록하기 전에 확인해야 할 것들의 조사 기록.
 
 **이 문서는 판정 기준을 담지 않는다.** 기준은 203 사전 등록에 쓴다.
+(1-4 의 포함 규칙 문구만 예외 — 등록할 문장을 조건부로 확정해 둔다.)
 점검표 31번("자료가 있다고 쓴 것을 쓰기 전에 열어 본다")을 적용한 것이다.
 
 **201·202 는 소급 수정하지 않는다.**
 
 ---
 
-## 1. 40모수 모형의 정확한 형태 — **절반만 확인됨**
+## 1. 40모수 모형의 정확한 형태 — **해결됨 (원저자 코드 확인)**
 
-### 본문에서 확인한 것
+2027-01-03. Supplementary Notes 대신 **원저자 코드**를 찾았다.
+`github.com/Rocklin-Lab/cdna-display-proteolysis-pipeline`
+→ `Pipeline_figure_model/Additive_model_Fig4.ipynb` (main 브랜치, 13셀).
 
-> To quantify the interactions between side chains, we built an additive model
-> for each amino acid pair with **40 parameters** that capture the independent
-> stability contributions of each amino acid in each position. The deviations
-> from these models quantify the '**thermodynamic coupling**'
+**노트북을 직접 내려받아 읽었다** (점검표 31번). 아래는 셀 번호까지 확인한 것.
 
-읽히는 형태 (추정, 확정 아님):
+### 1-1. 모형 (셀 2)
+
+```python
+def additive_model(df_dg, aa_len):
+    first_aa_effect  = numpyro.sample("first_aa_effect",
+                                      dist.Normal(np.resize(0.1,(aa_len)), 3))   # [20]
+    second_aa_effect = numpyro.sample("second_aa_effect",
+                                      dist.Normal(np.resize(0.1,(aa_len)), 3))   # [20]
+    pred = first_aa_effect[aa1] + second_aa_effect[aa2]
+    clipped_pred = jax.numpy.clip(pred, -1, 5)          # ← 우도 안의 클리핑
+    sigma = numpyro.sample("sigma", dist.Exponential(1))
+    numpyro.sample("obs_dg", Normal(clipped_pred, sigma), obs=dG)
+```
+
+- **베이지안이다** (numpyro NUTS). 최소제곱이 아니다
+- 사전분포: 계수 `Normal(0.1, 3)` × 40, `sigma ~ Exponential(1)`
+- `sigma` 는 **자리쌍마다 하나** 추정된다
+- 점추정 = 사후표본의 **중앙값** (`np.median(samples, axis=0)`)
+
+### 1-2. 실행 설정 (셀 11, 실제 자료)
 
 ```
-자리쌍 (p, q) 마다 따로:
-  ΔG_hat(aa_i at p, aa_j at q) = α_i + β_j        (α 20개 + β 20개 = 40모수)
-  커플링(i, j) = ΔG_관측(i, j) − ΔG_hat(i, j)
+NUTS(init_strategy=init_to_feasible)
+MCMC(num_warmup=100, num_samples=50, num_chains=1)
+rng_key = random.PRNGKey(1)      # 루프 안에서 매번 같은 씨
+aa_len = 20
+aas = 'QENHDRKTSAGMCLVIWYFP'     # 20자 고유 확인함
 ```
 
-- 커플링은 **조합마다 하나**다. 자리쌍마다 하나가 아니다.
-  근거: 그림 4c 가 "for all amino acid combinations (wild type and mutant)"
-  에 대해 커플링을 낸다. **이 구분이 203 의 표본 수를 400배 가른다**
-- 불확실도는 **400개 이중 변이를 1,000회 부트스트랩한 s.d.** 로 냈다
-  (그림 4d·e 설명). 보고된 크기는 ±0.1 ~ ±0.4 kcal/mol
+셀 4 의 `warmup=10 / samples=5` 는 **모의자료 시연용**이다. 쓰지 않는다.
 
-### 확인하지 못한 것 — **등록 전에 반드시 구해야 함**
+**주의할 점 둘 (203 에 적을 것):**
 
-방법 절이 이렇게만 적혀 있다:
+1. **사후표본이 50개뿐이다.** 40모수의 중앙값을 50표본에서 낸다. 커플링
+   추정량 자체에 **몬테카를로 오차**가 실린다. 203 은 이 설정을 그대로
+   따를지, 표본을 늘릴지 등록해야 한다. **늘리면 원저자 재현이 아니게
+   되므로 기본은 그대로 따르고 민감도로만 늘린다**
+2. 셀 11 은 `dmut_list[:3]` 로 **3개 자리쌍만** 돈다. 시연용 절단이다.
+   논문 그림을 만든 전체 실행 코드는 노트북에 없다
 
-> Thermodynamic coupling analysis
-> The thermodynamic coupling model and the procedure for fitting the model
-> (Fig. 4) are described in **Supplementary Notes**.
+### 1-3. ★ 붙여주신 요약과 코드가 한 군데 다르다 — 203 의 핵심
 
-**Supplementary Notes 는 PMC 전문에 들어 있지 않다.** 따라서 아래를 모른다.
+주신 글은 커플링을 이렇게 적었다:
 
-- 최소제곱인가 베이지안인가
-- 정규화가 있는가 (40모수 / 400관측이면 과적합 위험은 낮지만 규정은 필요)
-- α·β 의 기준점을 어떻게 고정하는가 (α+β 는 상수 하나만큼 불확정이다 —
-  α_i + c, β_j − c 가 같은 적합을 준다. 커플링 자체는 불변이지만
-  모수 보고에는 영향)
-- 결측 조합(400 이 안 차는 쌍)을 어떻게 다루는가
-- 클리핑된 ΔG(−1·5 경계)를 적합에 넣는가 빼는가 — **202 에서 이것이
-  잡음의 주범이었으므로 203 에 직결된다**
+```
+coupling = dG − clip(first + second, −1, 5)
+```
 
-**→ Supplementary Notes PDF 를 구하기 전에는 203 을 등록하지 않는다.**
-형태를 내 짐작으로 채우면 "원저자 추정량으로 다시 쟀다"가 아니라
-"비슷한 걸 내가 만들었다"가 된다.
+**이것은 셀 6(모의자료)과는 맞고, 셀 11(실제 자료)과는 다르다.**
 
----
+| 셀 | 재구성 | 클리핑 |
+|---|---|---|
+| 6 (모의) | `np.clip(first + second, -1, 5)` | **있음** |
+| **11 (실제 자료)** | `first_aa_effect[aa1] + second_aa_effect[aa2]` | **없음** |
+
+즉 실제 자료 루프에서는 **적합할 때만 클리핑하고, 커플링을 낼 때는
+클리핑하지 않은 α+β 를 뺀다.**
+
+**왜 중요한가:** α+β 가 −1 보다 아래로 내려가는 조합에서
+
+- **클리핑한 재구성**이면 예측이 −1 에서 멈추므로, 관측도 −1 에서 잘려
+  커플링이 0 근처로 나온다 → 범위 밖 인공물이 들어오지 않는다
+- **클리핑 안 한 재구성**이면 관측(−1 에서 잘림) − 예측(−3 같은 값)
+  = 큰 양수 → **201 이 싸운 그 인공물이 그대로 돌아온다**
+
+**→ 203 은 어느 쪽을 쓸지 반드시 등록해야 한다.** 그리고 둘 다 내서
+차이를 보고하는 것이 맞다. 이것이 203 의 실질적 선택 지점이다.
+
+### 1-4. 포함 규칙에 대한 등록 문구 (조건부로 채택)
+
+주신 문구를 그대로 쓰되 **조건을 붙인다:**
+
+> 201 의 포함 규칙(F_d + 0.5)은 203 에 적용하지 않는다. 원저자 모형이
+> 클리핑을 우도 안에서 처리하므로 범위 밖 쌍을 버릴 이유가 없다.
+> 이것이 203 이 201 보다 나은 두 번째 이유다 (첫째는 야생형 잡음 민감도).
+>
+> **단, 이 주장은 커플링을 클리핑한 재구성으로 낼 때만 성립한다**
+> (1-3). 클리핑하지 않은 재구성을 쓰면 범위 밖 인공물이 돌아오므로,
+> 그 경우에는 포함 규칙을 적용한 결과도 함께 낸다.
+
+**또 하나 정직하게 적을 것:** 평균에 `clip()` 을 거는 것은 **검열(censoring)의
+근사이지 형식적 검열 우도가 아니다.** 제대로 된 검열 우도라면 −1 아래·5 위
+구간에 정규분포의 누적확률을 할당해야 한다. `clip` 은 그 질량을 경계점에
+몰아주는 단순화다. "원저자가 검열을 제대로 처리했다"고 쓰지 않는다.
+**"원저자가 우도 안에서 근사적으로 다뤘다"** 가 정확하다.
+
+### 1-5. sigma 를 잡음 추정에 쓸 수 있나 — 부분적으로만
+
+모형이 자리쌍마다 `sigma` 를 추정하므로, 203 의 3번(잡음 비중)에 쓰고 싶어진다.
+**그대로 쓰면 안 된다.** 이 `sigma` 는 가법모형 주변의 잔차 산포 전체이므로
+**측정 잡음과 진짜 커플링을 합쳐서** 흡수한다. 따라서 **잡음의 상한**이지
+추정치가 아니다. 202 의 σ(반복 측정 기반)와 비교하는 용도로는 쓸 만하다.
+
+### 1-6. 입력 자료와 환경
+
+- 입력: `Data_tables_for_figs.zip` → `dG_for_double_mutants_Fig4.csv`
+  (셀 9 가 `../Data_tables_for_figs/` 에서 읽는다). 열: `pair_name`,
+  `mut_type`, `deltaG`
+- **아직 내려받지 않았다.** 우리가 받은 것은 같은 Zenodo 레코드의
+  `Processed_K50_dG_datasets.zip` 뿐이다. `Data_tables_for_figs.zip` 은
+  24.1 MB 로 작다
+- 주신 DOI `10.5281/zenodo.7844779` 는 우리가 쓴 `7992926` 과 다르다.
+  **같은 레코드의 다른 판(version)으로 보이나 확인하지 않았다.**
+  받을 때 md5 를 대조한다
+- **환경: numpyro + jax 가 필요하다.** 이 맥에는 numpy 조차 없다
+  (Python 3.10.3). 203 을 돌리려면 세 번째 환경
+  (`requirements-numpyro.txt`)을 만들어야 한다
 
 ## 2. 자리쌍 조사 결과 — 203 은 성립한다
 
@@ -162,7 +231,9 @@
 
 | # | 항목 | 상태 |
 |---|---|---|
-| 1 | 40모수 모형의 정확한 형태 | **Supplementary Notes 필요. 미확보** |
+| 1 | 40모수 모형의 정확한 형태 | **해결됨** (2027-01-03, 원저자 코드 확인) |
+| 1a | 커플링 재구성에 클리핑을 걸 것인가 (1-3) | **등록 필요 — 203 의 핵심 선택** |
+| 1b | 사후표본 50개를 그대로 쓸 것인가 (1-2) | 등록 필요 |
 | 2 | 자리쌍당 최소 조합 수 | 조사 끝. 규칙은 203 에서 등록 |
 | 3 | 새 커플링의 잡음 비중을 202 와 같은 방법으로 먼저 재기 | 미착수 |
 | 4 | L2G 에 해당하는 새 기준선 | 미착수 |
