@@ -41,7 +41,7 @@
 |---|---|
 | [`docs/BACKGROUND.md`](docs/BACKGROUND.md) | **먼저 읽는 것** — LNP가 뭔지, 뭐가 예측되고 뭐가 안 되는지 |
 | [`docs/FINDINGS.md`](docs/FINDINGS.md) | 무엇을 알아냈나 (1,033줄) |
-| [`docs/PREREG_CHECKLIST.md`](docs/PREREG_CHECKLIST.md) | 점검표 34항목과 반복 오류 19종 |
+| [`docs/PREREG_CHECKLIST.md`](docs/PREREG_CHECKLIST.md) | 점검표 35항목과 반복 오류 20종 |
 | [`docs/EXPERIMENT_LOG.md`](docs/EXPERIMENT_LOG.md) | 날짜순 전체 기록 (7,879줄) |
 | [`scripts/README.md`](scripts/README.md) | LNP·CPP 분석 스크립트 13개 |
 | [`ddg/scripts/README.md`](ddg/scripts/README.md) | ΔΔG 상위성 스크립트 15개 · 재현에 필요한 자료 |
